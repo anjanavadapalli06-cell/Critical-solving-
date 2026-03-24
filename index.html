@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Logic Boost</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #e6f2ff; }
+    button { margin: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    #content { margin-top: 20px; text-align: left; display: inline-block; max-width: 600px; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 10px 15px; margin-bottom: 15px; background: #fff; }
+    .card h3 { margin: 5px 0; }
+    .card b { display: inline-block; width: 90px; }
+    .events { margin-left: 90px; }
+  </style>
+</head>
+<body>
+
+<h1>Logic Boost</h1>
+
+<button onclick="loadHackerthon()">Hackerthon Updates</button>
+<button onclick="loadPuzzles()">Puzzles</button>
+<button onclick="loadMultiplayer()">Multiplayer</button>
+
+<div id="content"></div>
+
+<script>
+// ----- Sample Data (no backend needed) -----
+const hackerthons = [
+  {
+    title: "AI Hackathon",
+    college: "ABC College",
+    location: "Auditorium 1",
+    timings: "10 AM - 5 PM",
+    date: "2026-03-25",
+    events: ["Coding Challenge", "Presentation"],
+    instructions: "Bring your own laptop"
+  },
+  {
+    title: "Web Dev Hackathon",
+    college: "XYZ Institute",
+    location: "Lab 2",
+    timings: "9 AM - 4 PM",
+    date: "2026-03-30",
+    events: ["Frontend Challenge", "Backend Challenge"],
+    instructions: "Teams of 3-4"
+  }
+];
+
+const puzzles = [
+  {
+    question: "What is 2 + 2?",
+    options: ["3","4","5"],
+    answer: "4",
+    hint: "Basic addition"
+  },
+  {
+    question: "Capital of France?",
+    options: ["Paris","London","Berlin"],
+    answer: "Paris",
+    hint: "City of love"
+  }
+];
+
+const multiplayerRooms = [
+  { room: "Room 1", players: ["Alice","Bob"] },
+  { room: "Room 2", players: ["Charlie"] }
+];
+
+// ----- Functions -----
+function loadHackerthon() {
+  let html = "<h2>Hackerthon Updates</h2>";
+  hackerthons.forEach(d => {
+    html += `<div class="card">
+      <h3>${d.title}</h3>
+      <div><b>College:</b> ${d.college}</div>
+      <div><b>Location:</b> ${d.location}</div>
+      <div><b>Timings:</b> ${d.timings}</div>
+      <div><b>Date:</b> ${d.date}</div>
+      <div><b>Events:</b> <span class="events">${d.events.join(', ')}</span></div>
+      <div><b>Instructions:</b> ${d.instructions || 'None'}</div>
+    </div>`;
+  });
+  document.getElementById('content').innerHTML = html;
+}
+
+function loadMultiplayer() {
+  let html = "<h2>Multiplayer Rooms</h2>";
+  multiplayerRooms.forEach(r => html += `<div class="card">Room: ${r.room}, Players: ${r.players.join(', ')}</div>`);
+  document.getElementById('content').innerHTML = html;
+}
+
+let index = 0;
+function loadPuzzles() {
+  index = 0;
+  if(puzzles.length) showPuzzle(index);
+  else document.getElementById('content').innerHTML = "<h2>No puzzles yet</h2>";
+}
+
+function showPuzzle(i) {
+  const p = puzzles[i];
+  let html = `<div class="card"><h3>${p.question}</h3>`;
+  p.options.forEach(o => html += `<button onclick="checkAnswer('${o}')">${o}</button> `);
+  html += `<div id="hint" style="margin-top:10px;"><button onclick="showHint()">Hint</button></div></div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+function checkAnswer(opt) {
+  if(opt === puzzles[index].answer){
+    index++;
+    if(index < puzzles.length) showPuzzle(index);
+    else document.getElementById('content').innerHTML = "<h2>All puzzles done!</h2>";
+  } else alert("Wrong! Try again.");
+}
+
+function showHint() {
+  document.getElementById('hint').innerHTML = `<b>Hint:</b> ${puzzles[index].hint}`;
+}
+</script>
+
+</body>
+  </html>
